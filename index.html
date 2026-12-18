@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){
+  try{
+    if(localStorage.getItem("tailsBootSeen")==="1") document.documentElement.classList.add("boot-seen");
+    else localStorage.setItem("tailsBootSeen","1");
+  }catch(e){}
+})();
+</script>
 <title>Tesla Charger & Battery Backup Installers | Braselton, GA</title>
 <meta name="description" content="Braselton, GA electricians for Tesla Wall Connector and Powerwall installs, plus any battery backup or EV charger. Veteran-owned. Free written estimates.">
 <link rel="canonical" href="https://tailselectric.com/">
@@ -10,7 +18,7 @@
 <meta property="og:title" content="Tails Electric | Tesla Charger &amp; Battery Backup Installation in Braselton, GA">
 <meta property="og:description" content="Braselton, GA electricians for Tesla Wall Connector and Powerwall installs, plus any battery backup or EV charger. Veteran-owned. Free written estimates.">
 <meta property="og:url" content="https://tailselectric.com/">
-<meta property="og:image" content="https://tailselectric.com/Images/Single-Charger.jpg">
+<meta property="og:image" content="https://tailselectric.com/Images/Single-Charger.webp">
 <script type="application/ld+json">
 [
  {
@@ -20,7 +28,7 @@
   "url": "https://tailselectric.com/",
   "telephone": "+1-678-997-8870",
   "email": "hello@tailselectric.com",
-  "image": "https://tailselectric.com/Images/Single-Charger.jpg",
+  "image": "https://tailselectric.com/Images/Single-Charger.webp",
   "description": "Braselton, GA electricians for Tesla Wall Connector and Powerwall installs, plus any battery backup or EV charger. Veteran-owned. Free written estimates.",
   "founder": {
    "@type": "Person",
@@ -241,7 +249,7 @@
     "name": "Are there rebates for EV charger installation?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Georgia Power customers may qualify for a rebate on an eligible Level 2 charger. Check georgiapower.com/evrebate for current terms. If your power comes from an EMC or a city utility, ask them about their programs, since each one sets its own."
+     "text": "Georgia Power customers may qualify for a rebate on an eligible Level 2 charger. Check https://www.georgiapower.com/residential/solutions/electric-vehicles/ev-rebates.html for current terms. If your power comes from an EMC or a city utility, ask them about their programs, since each one sets its own."
     }
    }
   ]
@@ -253,6 +261,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
 </head>
 <body>
 
@@ -287,7 +297,7 @@
       Tails Electric
     </a>
     <nav class="nav-links">
-      <a href="#ev-chargers">Tesla Chargers</a>
+      <a href="#ev-chargers">EV Chargers</a>
       <a href="#powerwall">Battery Backup</a>
       <a href="#founder">About</a>
       <a href="#services">Services</a>
@@ -296,7 +306,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
-      <span class="nav-phone">(678) 997-8870</span>
+      <a class="nav-phone" href="tel:+16789978870">(678) 997-8870</a>
       <a href="quote.html" class="btn btn-copper">Get a quote</a>
     </div>
   </div>
@@ -305,7 +315,7 @@
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero" style="padding-top:88px;">
+  <section class="hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
@@ -314,7 +324,8 @@
           <p class="lede">Tails Electric specializes in Tesla Wall Connector installs and home battery backup — Tesla Powerwall or any other system — plus EV chargers for every other make and the full range of residential and commercial electrical work behind them. Based in Braselton and covering roughly a 20-mile radius, we're a small, owner-led crew: the person who quotes your job is the person who shows up to do it.</p>
           <div class="hero-ctas">
             <a href="quote.html" class="btn btn-copper">Get a free quote</a>
-            <a href="#powerwall" class="btn btn-line">See battery backup</a>
+            <a href="tel:+16789978870" class="btn btn-line">Call now</a>
+            <a href="#powerwall" class="btn btn-line btn-battery">See battery backup</a>
           </div>
         </div>
         <div class="hero-art">
@@ -441,7 +452,7 @@
       </div>
 
       <div class="gallery-feature">
-        <div class="gallery-feature-img"><img src="Images/PowerWall.jpg" alt="Tesla Powerwall battery installed by Tails Electric" loading="lazy"></div>
+        <div class="gallery-feature-img"><img src="Images/PowerWall.webp" alt="Tesla Powerwall battery installed by Tails Electric" loading="lazy"></div>
         <div class="gallery-feature-body">
           <span class="scope-tag">HOME BATTERY BACKUP</span>
           <h3>Powerwall &amp; battery backup installation</h3>
@@ -526,8 +537,8 @@
       <div class="gallery-grid">
         <div class="gallery-card">
           <div class="ba-frame">
-            <img src="Images/MeterBefore.jpg" alt="Meter base before upgrade">
-            <img src="Images/MeterAfter.png" alt="Meter base after upgrade">
+            <img src="Images/MeterBefore.webp" alt="Meter base before upgrade" loading="lazy" width="900" height="1200">
+            <img src="Images/MeterAfter.webp" alt="Meter base after upgrade" loading="lazy" width="1086" height="1448">
             <span class="ba-divider"></span>
             <span class="ba-label before mono">BEFORE</span>
             <span class="ba-label after mono">AFTER</span>
@@ -535,11 +546,11 @@
           <div class="gallery-caption"><h4>Meter upgrade</h4><p>Full meter base replacement and service upgrade</p></div>
         </div>
         <div class="gallery-card">
-          <div class="gallery-photo"><img src="Images/Single-Charger.jpg" alt="Single Level 2 EV charger installed by Tails Electric" loading="lazy"></div>
+          <div class="gallery-photo"><img src="Images/Single-Charger.webp" alt="Single Level 2 EV charger installed by Tails Electric" loading="lazy"></div>
           <div class="gallery-caption"><h4>Single EV charger install</h4><p>Level 2 charger, wired and mounted</p></div>
         </div>
         <div class="gallery-card">
-          <div class="gallery-photo"><img src="Images/Multi-Charger.jpg" alt="Multiple EV chargers installed at one site by Tails Electric" loading="lazy"></div>
+          <div class="gallery-photo"><img src="Images/Multi-Charger.webp" alt="Multiple EV chargers installed at one site by Tails Electric" loading="lazy"></div>
           <div class="gallery-caption"><h4>Multi-charger install</h4><p>Multiple stations installed at one site</p></div>
         </div>
       </div>
@@ -765,7 +776,7 @@
           <summary>Which EV chargers do you install?</summary>
           <p>Tesla Wall Connectors are our main focus, and we also install Level 2 chargers for every other major EV, including Ford, Rivian, GM, and Hyundai/Kia, with either NACS or J1772 connectors.</p>
         </details>
-        <details class="faq-item"><summary>Are there rebates for EV charger installation?</summary><p>Georgia Power customers may qualify for a rebate on an eligible Level 2 charger. Check georgiapower.com/evrebate for current terms. If your power comes from an EMC or a city utility, ask them about their programs, since each one sets its own.</p></details>
+        <details class="faq-item"><summary>Are there rebates for EV charger installation?</summary><p>Georgia Power customers may qualify for a rebate on an eligible Level 2 charger. Check <a href="https://www.georgiapower.com/residential/solutions/electric-vehicles/ev-rebates.html" style="text-decoration:underline;">Georgia Power's EV charger rebate page</a> for current terms. If your power comes from an EMC or a city utility, ask them about their programs, since each one sets its own.</p></details>
       </div>
     </div>
   </section>
@@ -801,7 +812,7 @@
     <div class="foot-grid">
       <span>© 2026 Tails Electric · Braselton, GA · Licensed &amp; insured</span>
       <div class="foot-links">
-        <a href="#ev-chargers">Tesla Chargers</a>
+        <a href="#ev-chargers">EV Chargers</a>
         <a href="#founder">About</a>
         <a href="#powerwall">Battery Backup</a>
         <a href="#services">Services</a>
@@ -858,9 +869,13 @@
     setTimeout(function(){
       overlay.style.opacity = '0';
       overlay.style.visibility = 'hidden';
-    }, 3000);
+    }, 400);
   })();
 </script>
 
+<div class="callbar" role="region" aria-label="Call or request a quote">
+  <a class="btn btn-line" href="tel:+16789978870">Call (678) 997-8870</a>
+  <a class="btn btn-copper" href="quote.html">Get a quote</a>
+</div>
 </body>
 </html>
