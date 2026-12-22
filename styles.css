@@ -51,29 +51,41 @@
     #boot-overlay{display:none !important;}
   }
 
-  /* ---------- BOOT / LIGHTNING INTRO ----------
-     First visit only. Transparent and under 0.4s so the headline
-     and CTAs are visible immediately. Return visits skip it. */
-  html.boot-seen #boot-overlay{display:none !important;}
+  /* ---------- BOOT / LIGHTNING INTRO ---------- */
   #boot-overlay{
-    position:fixed; inset:0; z-index:80;
-    background:transparent;
+    position:fixed; inset:0; z-index:9999;
+    background:#000;
+    display:flex; align-items:center; justify-content:center;
     pointer-events:none;
-    animation:overlayReveal .14s ease-in forwards;
-    animation-delay:.24s;
+    animation:overlayReveal 1s ease-in forwards;
+    animation-delay:1.2s;
   }
-  #boot-overlay .boot-logo,
-  #boot-overlay .boot-flash,
-  #boot-overlay .boot-bolt .cloud-body,
-  #boot-overlay .boot-bolt .cloud-shade,
-  #boot-overlay .boot-bolt .cloud-flash,
-  #boot-overlay .boot-bolt .bolt-fork,
-  #boot-overlay .boot-bolt .bolt-impact{display:none;}
+  #boot-overlay .boot-logo{
+    width:34px; height:34px;
+    opacity:0;
+    animation:bootLogoIn .4s ease-out forwards;
+    animation-delay:1.05s;
+  }
   #boot-overlay .boot-bolt{
     position:absolute;
-    top:76px; right:6vw; left:auto;
-    width:64px; height:190px;
+    top:12vh; left:50%;
+    width:220px; height:86vh; max-height:640px;
+    transform:translateX(-50%);
     overflow:visible;
+  }
+  #boot-overlay .boot-bolt .cloud-body{
+    fill:#1B2F3E;
+  }
+  #boot-overlay .boot-bolt .cloud-shade{
+    fill:#24404F;
+    fill-opacity:.55;
+  }
+  #boot-overlay .boot-bolt .cloud-flash{
+    fill:var(--volt);
+    opacity:0;
+    filter:blur(10px);
+    animation:cloudFlash .5s ease-out forwards;
+    animation-delay:.55s;
   }
   #boot-overlay .boot-bolt path{
     fill:none;
@@ -82,21 +94,67 @@
     pathLength:1;
     stroke-dasharray:1;
     stroke-dashoffset:1;
-    animation:boltDraw .2s cubic-bezier(.6,0,.85,.35) forwards;
-    animation-delay:.02s;
+    animation:boltDraw .42s cubic-bezier(.6,0,.85,.35) forwards;
+    animation-delay:.6s;
   }
   #boot-overlay .boot-bolt .bolt-glow{
     stroke:var(--volt);
-    stroke-width:8;
-    opacity:.45;
-    filter:blur(3px);
+    stroke-width:12;
+    opacity:.5;
+    filter:blur(7px);
   }
   #boot-overlay .boot-bolt .bolt-core{
     stroke:#F4FBFD;
-    stroke-width:2.25;
+    stroke-width:3;
+  }
+  #boot-overlay .boot-bolt .bolt-fork{
+    stroke:var(--volt);
+    stroke-width:1.5;
+    opacity:0;
+    animation:forkFlicker .18s ease-out forwards;
+  }
+  #boot-overlay .boot-bolt .bolt-fork-1{ animation-delay:.82s; }
+  #boot-overlay .boot-bolt .bolt-fork-2{ animation-delay:.92s; }
+  #boot-overlay .boot-bolt .bolt-impact{
+    fill:var(--volt);
+    opacity:0;
+    filter:blur(1.5px);
+    animation:boltImpact .4s ease-out forwards;
+    animation-delay:1.0s;
+  }
+  #boot-overlay .boot-flash{
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 88%, rgba(244,251,253,0.97), rgba(79,212,232,0.28) 40%, rgba(0,0,0,0) 70%);
+    opacity:0;
+    animation:boltFlash .38s ease-out forwards;
+    animation-delay:1.0s;
+  }
+  @keyframes bootLogoIn{
+    from{opacity:0; transform:scale(.92);}
+    to{opacity:.85; transform:scale(1);}
   }
   @keyframes boltDraw{
     to{stroke-dashoffset:0;}
+  }
+  @keyframes forkFlicker{
+    0%{opacity:0;}
+    50%{opacity:.8;}
+    100%{opacity:0;}
+  }
+  @keyframes cloudFlash{
+    0%{opacity:0;}
+    45%{opacity:.7;}
+    100%{opacity:0;}
+  }
+  @keyframes boltImpact{
+    0%{opacity:0; r:2;}
+    30%{opacity:1; r:16;}
+    100%{opacity:0; r:34;}
+  }
+  @keyframes boltFlash{
+    0%{opacity:0;}
+    30%{opacity:1;}
+    100%{opacity:0;}
   }
   @keyframes overlayReveal{
     0%{opacity:1; visibility:visible;}
